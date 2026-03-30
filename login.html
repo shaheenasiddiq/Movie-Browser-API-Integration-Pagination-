@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    h1{
+        text-align: center;
+    }
+    .reg{
+        width: 300px;
+       
+
+        border-radius: 5px;
+        box-shadow: 0 0 10px #ccc;
+    }
+
+    input{
+        width: 80%;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    button{
+        width: 80%;
+        background-color: cadetblue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        margin-left: 25px;
+        margin-bottom: 15px;
+    }
+</style>
+<body>
+
+
+    <div class="reg">
+        <h1>LogIn</h1>
+        
+         <input type="email" name="email" id="email" placeholder="Enter Your Email">
+          <input type="password" name="password" id="password" placeholder="Enter Your Password">
+          <button onclick="login()">LogIn</button>
+    </div>
+
+
+
+    <script>
+        function login(){
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+
+            if(email === "" || password === ""){
+                alert("fill the input")
+                return;
+            }
+
+           const users=JSON.parse(localStorage.getItem("users")) || [];
+
+           const uservalid = users.find(
+            user=> user.email===email && user.password ===password
+
+           );
+
+           if(uservalid){
+            alert("Login Successful!")
+            window.location.href="index.html";
+
+           }
+           else{
+            alert("Invalid email or Password!")
+           }
+
+        }
+
+    </script>
+</body>
+</html>
